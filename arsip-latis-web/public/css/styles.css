@@ -900,20 +900,23 @@ h1, h2, h3, p { margin: 0; }
 /* ============================================================
    SCAN — KAMERA AR (MindAR + Three.js 3D Artifact)
    ============================================================ */
-.v-kamera { background: #0a1a1a; }
+.v-kamera { background: #000; }
 .ar-stage {
   position: absolute;
   inset: 0;
+  z-index: 1;
+  isolation: isolate;
   overflow: hidden;
-  background: #071718;
+  background: #000;
 }
-.ar-stage video, .ar-stage canvas {
-  position: absolute !important;
-  top: 0 !important;
-  left: 0 !important;
-  width: 100% !important;
-  height: 100% !important;
-  object-fit: cover !important;
+.ar-stage video {
+  z-index: 0 !important;
+  max-width: none !important;
+  pointer-events: none;
+}
+.ar-stage canvas,
+.ar-stage > div {
+  z-index: 1 !important;
 }
 .v-kamera .top-bar::before {
   content: '';
