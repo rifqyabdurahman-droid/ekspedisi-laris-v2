@@ -167,6 +167,23 @@ export async function startAR({ container, onFound, onLost }) {
 
   await mindar.start();
 
+  // Pastikan elemen <video> kamera tidak tertutup background (MindAR default z-index: -2)
+  if (mindar.video) {
+    mindar.video.setAttribute('playsinline', '');
+    mindar.video.setAttribute('webkit-playsinline', '');
+    mindar.video.muted = true;
+    mindar.video.style.zIndex = '0';
+    if (mindar.video.paused) {
+      await mindar.video.play().catch(() => {});
+    }
+  }
+  renderer.domElement.style.zIndex = '1';
+  if (mindar.cssRenderer?.domElement) {
+    mindar.cssRenderer.domElement.style.zIndex = '2';
+    mindar.cssRenderer.domElement.style.pointerEvents = 'none';
+  }
+  window.dispatchEvent(new Event('resize'));
+
   const t0 = performance.now();
   let last = t0;
 
@@ -204,7 +221,11 @@ export async function startAR({ container, onFound, onLost }) {
       window.removeEventListener('pointermove', onPointerMove);
       window.removeEventListener('pointerup', onPointerUp);
       renderer.setAnimationLoop(null);
+      const stream = mindar.video?.srcObject;
       try { mindar.stop(); } catch (_) {}
+      if (stream && typeof stream.getTracks === 'function') {
+        stream.getTracks().forEach(track => track.stop());
+      }
       renderer.dispose?.();
       container.replaceChildren();
     }
