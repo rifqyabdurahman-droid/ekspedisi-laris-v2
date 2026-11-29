@@ -1,0 +1,20 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="36.3867" height="40.6101" viewBox="0 0 36.3867 40.6101" fill="none" xmlns="http://www.w3.org/2000/svg">
+<foreignObject x="0" y="0" width="36.3867" height="40.6101" overflow="visible" data-figma-3d="true">
+<div xmlns="http://www.w3.org/1999/xhtml" style="position:relative;width:36.3867px;height:40.6101px">
+<div style="position:absolute;left:0;top:0;margin:0;width:31.5238px;height:31.5238px;transform-origin:0 0;transform:matrix(1, 0, 0, 1, 2.4314, 4.5431) translate(50%, 50%) translateZ(0.7232px) translate(-50%, -50%)">
+<svg xmlns="http://www.w3.org/2000/svg" width="31.5238" height="31.5238" overflow="visible" style="position:absolute;left:0;top:0;overflow:visible">
+<g id="Star 16" filter="url(#filter0_f_0_54)">
+<path d="M15.7619 0L18.7722 10.548L29.4121 7.88095L21.7824 15.7619L29.4121 23.6429L18.7722 20.9758L15.7619 31.5238L12.7516 20.9758L2.1117 23.6429L9.74139 15.7619L2.1117 7.88095L12.7516 10.548L15.7619 0Z" fill="#F8D648" fill-opacity="0.7"/>
+</g>
+</svg>
+</div>
+</div>
+</foreignObject>
+<defs>
+<filter id="filter0_f_0_54" x="-2.43144" y="-4.54314" width="36.3867" height="40.6101" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="2.27157" result="effect1_foregroundBlur_0_54"/>
+</filter>
+</defs>
+</svg>
