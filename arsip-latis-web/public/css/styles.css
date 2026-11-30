@@ -67,7 +67,8 @@ body {
   overscroll-behavior: none;
 }
 img { max-width: 100%; -webkit-user-drag: none; user-select: none; }
-button { font: inherit; cursor: pointer; }
+button { font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+button:focus:not(:focus-visible) { outline: none; }
 a { color: inherit; text-decoration: none; }
 h1, h2, h3, p { margin: 0; }
 :focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
@@ -642,7 +643,7 @@ h1, h2, h3, p { margin: 0; }
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center;
+  object-position: top center;
   display: block;
 }
 
@@ -1548,15 +1549,19 @@ h1, h2, h3, p { margin: 0; }
   background: var(--well);
   border-radius: 12px;
   padding: 20px 24px;
-  display: grid;
-  place-items: center;
-  min-height: 280px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 310px;
 }
 .d-photo .well img {
   display: block;
-  max-height: 360px;
+  max-height: 340px;
+  max-width: 100%;
   width: auto;
+  height: auto;
   object-fit: contain;
+  filter: drop-shadow(0 8px 14px rgba(45, 32, 12, 0.2));
 }
 .d-photo figcaption {
   padding: 14px 0 6px;
